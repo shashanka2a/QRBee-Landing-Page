@@ -19,21 +19,18 @@ export default function Home() {
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
         {/* Header */}
         <header className="px-4 lg:px-6 h-16 flex items-center border-b border-yellow-200/70 bg-white/50 backdrop-blur supports-[backdrop-filter]:bg-white/40">
-          <div className="flex items-center space-x-2">
-            <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base">🐝</div>
-            <span className="font-bold text-xl text-black">QRBee</span>
+          <div className="container mx-auto flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base">🐝</div>
+              <span className="font-bold text-xl text-black">QRBee</span>
+            </div>
+            <nav className="flex gap-4 sm:gap-6">
+              <a className="hover:text-yellow-600 transition-colors" href="#how-it-works">How it Works</a>
+              <a className="hover:text-yellow-600 transition-colors" href="#features">Features</a>
+              <a className="hover:text-yellow-600 transition-colors" href="#pricing">Pricing</a>
+              <a className="hover:text-yellow-600 transition-colors" href="#faq">FAQs</a>
+            </nav>
           </div>
-          <nav className="ml-auto flex gap-4 sm:gap-6">
-            <a className="hover:text-yellow-600 transition-colors" href="#features">
-              Features
-            </a>
-            <a className="hover:text-yellow-600 transition-colors" href="#pricing">
-              Pricing
-            </a>
-            <a className="hover:text-yellow-600 transition-colors" href="#testimonials">
-              Reviews
-            </a>
-          </nav>
         </header>
 
         {/* Hero Section */}
@@ -49,7 +46,7 @@ export default function Home() {
           />
           <div className="container px-4 md:px-6 mx-auto">
             <div className="grid items-center gap-8 md:gap-12 md:grid-cols-2">
-              <div className="flex flex-col items-center md:items-start space-y-4 text-center md:text-left">
+              <div className="flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-left">
                 <div className="mb-2 flex items-center justify-center md:justify-start">
                   <div className="h-16 w-16 md:h-20 md:w-20 rounded-2xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_12px_30px_rgba(250,204,21,0.45)] text-3xl md:text-4xl">🐝</div>
                 </div>
@@ -68,55 +65,120 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <div className="flex justify-center">
-                <img
-                  src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTR6cjh2b3dheXB5dmxvaW5iNTJvNzUyZzdtN3F4MWF2eWlpc2Z0eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/7TcdQzWQ1O3kQ/giphy.gif"
-                  alt="Animated bee scanning QR"
-                  className="w-72 h-72 md:w-80 md:h-80 rounded-2xl border-2 border-black shadow-2xl object-cover bg-white"
-                />
+              <div className="flex justify-center items-center">
+                <div className="relative w-72 h-[520px] md:w-80 bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black">
+                  <div className="absolute inset-[10px] rounded-[2rem] bg-white flex items-center justify-center">
+                    <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center overflow-hidden">
+                      <div className="grid grid-cols-8 gap-1">
+                        {Array.from({ length: 64 }).map((_, i) => (
+                          <div key={i} className={`w-2 h-2 ${Math.random() > 0.5 ? 'bg-black' : 'bg-white'}`} />
+                        ))}
+                      </div>
+                      <div className="scan-bar absolute left-0 right-0 h-8 bg-yellow-300/40 border-y-2 border-yellow-400/70" />
+                    </div>
+                  </div>
+                  <div className="absolute top-[6px] left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl" />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-white">
+        {/* Features Section (Why Choose) */}
+        <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-white to-yellow-50/60">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">Common Questions 🐝</h2>
-              <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Everything you need to know about QRBee.</p>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">
+                Why Choose QRBee? 🐝
+              </h2>
+              <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+                The sweetest QR code generator with no strings attached
+              </p>
             </div>
-            <div className="max-w-3xl mx-auto">
-              <div className="border-2 border-yellow-200 rounded-xl divide-y">
-                <details className="p-4 group">
-                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
-                    Do QR codes expire?
-                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <p className="mt-2 text-gray-600">No. QRBee generates static QR codes that never expire.</p>
-                </details>
-                <details className="p-4 group">
-                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
-                    Is it really free?
-                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <p className="mt-2 text-gray-600">Yes. No fees, no trials, and no watermarks.</p>
-                </details>
-                <details className="p-4 group">
-                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
-                    Can I use it commercially?
-                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <p className="mt-2 text-gray-600">Absolutely. You can use QRBee for personal or commercial projects.</p>
-                </details>
-                <details className="p-4 group">
-                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
-                    What file formats are available?
-                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <p className="mt-2 text-gray-600">Download high-resolution PNG and SVG. PDF support is coming soon.</p>
-                </details>
-              </div>
+            <div className="grid gap-6 lg:grid-cols-3">
+              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors shadow-lg bg-white">
+                <CardHeader className="text-center">
+                  <div className="mb-4 flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center">🐝</div>
+                  </div>
+                  <CardTitle className="text-black">Forever Free</CardTitle>
+                  <CardDescription>
+                    No hidden fees, no expiration dates. Your QR codes work forever.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span>Unlimited QR codes</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span>No expiry dates</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span>Commercial use allowed</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors shadow-lg bg-yellow-50">
+                <CardHeader className="text-center">
+                  <div className="mb-4 flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center">⚡</div>
+                  </div>
+                  <CardTitle className="text-black">Lightning Fast</CardTitle>
+                  <CardDescription>
+                    Generate QR codes instantly. No waiting, no delays.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <Zap className="text-yellow-500 w-4 h-4" />
+                      <span>Instant generation</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Zap className="text-yellow-500 w-4 h-4" />
+                      <span>High-quality output</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Zap className="text-yellow-500 w-4 h-4" />
+                      <span>Multiple formats</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors shadow-lg bg-white">
+                <CardHeader className="text-center">
+                  <div className="mb-4 flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center">🛡️</div>
+                  </div>
+                  <CardTitle className="text-black">Secure & Private</CardTitle>
+                  <CardDescription>
+                    Your data stays private. No tracking, no data collection.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <Shield className="text-blue-500 w-4 h-4" />
+                      <span>No data collection</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Shield className="text-blue-500 w-4 h-4" />
+                      <span>Privacy focused</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Shield className="text-blue-500 w-4 h-4" />
+                      <span>Secure generation</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </section>
@@ -224,50 +286,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Demo Section */}
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-r from-yellow-50 to-yellow-100">
-          <div className="container px-4 md:px-6 mx-auto">
-            <div className="grid gap-6 lg:grid-cols-2 items-center">
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">
-                    See QRBee in Action 🐝
-                  </h2>
-                  <p className="text-gray-600 text-lg">
-                    Generate beautiful QR codes that work perfectly on any device. 
-                    Scan with your phone to test our demo QR code!
-                  </p>
-                </div>
-                <div className="flex items-center justify-center">
-                  <div className="relative w-64 h-[520px] bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black">
-                    <div className="absolute inset-[10px] rounded-[2rem] bg-white flex items-center justify-center">
-                      <div className="w-44 h-44 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center">
-                        <div className="grid grid-cols-8 gap-1">
-                          {Array.from({ length: 64 }).map((_, i) => (
-                            <div key={i} className={`w-2 h-2 ${Math.random() > 0.5 ? 'bg-black' : 'bg-white'}`} />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute top-[6px] left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl" />
-                  </div>
-                </div>
-              </div>
-              <div className="flex justify-center">
-                <div className="relative">
-                  <ImageWithFallback
-                    src="https://images.unsplash.com/photo-1557774058-c9148bc6e481?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwbW9ja3VwJTIwcGhvbmUlMjBibGFja3xlbnwxfHx8fDE3NTc1MzU1MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                    alt="Phone mockup showing QR code scanning"
-                    className="max-w-sm mx-auto rounded-2xl shadow-2xl"
-                  />
-                  <div className="absolute top-8 left-1/2 transform -translate-x-1/2 bg-yellow-400 px-3 py-1 rounded-full border-2 border-black">
-                    <span className="text-black text-sm">📱 Scan Ready!</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        
 
         {/* How It Works Section */}
         <section id="how-it-works" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-yellow-50 to-white">
@@ -376,6 +395,48 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section (last) */}
+        <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-white">
+          <div className="container px-4 md:px-6 mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">Common Questions 🐝</h2>
+              <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Everything you need to know about QRBee.</p>
+            </div>
+            <div className="max-w-3xl mx-auto">
+              <div className="border-2 border-yellow-200 rounded-xl divide-y">
+                <details className="p-4 group">
+                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
+                    Do QR codes expire?
+                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p className="mt-2 text-gray-600">No. QRBee generates static QR codes that never expire.</p>
+                </details>
+                <details className="p-4 group">
+                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
+                    Is it really free?
+                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p className="mt-2 text-gray-600">Yes. No fees, no trials, and no watermarks.</p>
+                </details>
+                <details className="p-4 group">
+                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
+                    Can I use it commercially?
+                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p className="mt-2 text-gray-600">Absolutely. You can use QRBee for personal or commercial projects.</p>
+                </details>
+                <details className="p-4 group">
+                  <summary className="cursor-pointer list-none flex items-center justify-between text-left text-lg font-medium">
+                    What file formats are available?
+                    <span className="ml-4 text-gray-500 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p className="mt-2 text-gray-600">Download high-resolution PNG and SVG. PDF support is coming soon.</p>
+                </details>
+              </div>
             </div>
           </div>
         </section>

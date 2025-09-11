@@ -91,6 +91,17 @@
   }
 }
 
+/* Simple scan bar animation used in hero phone mockup */
+@keyframes scan {
+  0% { transform: translateY(-120%); }
+  50% { transform: translateY(120%); }
+  100% { transform: translateY(-120%); }
+}
+
+.scan-bar {
+  animation: scan 3s ease-in-out infinite;
+}
+
 /**
  * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
  */
