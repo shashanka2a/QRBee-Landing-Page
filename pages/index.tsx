@@ -183,7 +183,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Features Section */}
+        {/* Features Section (Why Choose) */}
         <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-white to-yellow-50/60">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
@@ -286,35 +286,33 @@ export default function Home() {
           </div>
         </section>
 
-        
-
         {/* How It Works Section */}
         <section id="how-it-works" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-yellow-50 to-white">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">How QRBee Works 🐝</h2>
-              <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Generate a QR in three simple steps.</p>
+              <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Three steps. One perfect QR.</p>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
               <Card className="border-2 border-yellow-200 bg-white shadow-lg">
                 <CardHeader className="text-center">
                   <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center mx-auto">🔗</div>
-                  <CardTitle className="text-black mt-2">1. Enter Text or URL</CardTitle>
-                  <CardDescription>Paste a link or type any text you want to encode.</CardDescription>
+                  <CardTitle className="text-black mt-2">1. Enter</CardTitle>
+                  <CardDescription>Paste your link or text.</CardDescription>
                 </CardHeader>
               </Card>
               <Card className="border-2 border-yellow-200 bg-yellow-50 shadow-lg">
                 <CardHeader className="text-center">
                   <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center mx-auto">🎨</div>
                   <CardTitle className="text-black mt-2">2. Customize</CardTitle>
-                  <CardDescription>Pick colors and styles for a QR that fits your brand.</CardDescription>
+                  <CardDescription>Pick colors and style.</CardDescription>
                 </CardHeader>
               </Card>
               <Card className="border-2 border-yellow-200 bg-white shadow-lg">
                 <CardHeader className="text-center">
                   <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center mx-auto">⬇️</div>
-                  <CardTitle className="text-black mt-2">3. Download & Share</CardTitle>
-                  <CardDescription>Export high-res PNG/SVG and use it anywhere.</CardDescription>
+                  <CardTitle className="text-black mt-2">3. Download</CardTitle>
+                  <CardDescription>High‑res PNG or SVG.</CardDescription>
                 </CardHeader>
               </Card>
             </div>
@@ -338,7 +336,7 @@ export default function Home() {
                   <div className="mb-4 flex items-center justify-center">
                     <div className="h-14 w-14 rounded-2xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_10px_26px_rgba(250,204,21,0.45)] text-xl">🐝</div>
                   </div>
-                  <CardTitle className="text-3xl text-black">Forever Free Plan</CardTitle>
+                  <CardTitle className="text-3xl text-black font-extrabold">Free Forever</CardTitle>
                   <div className="text-5xl mt-4 text-black">
                     $0<span className="text-lg text-gray-600">/forever</span>
                   </div>

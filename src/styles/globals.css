@@ -102,6 +102,14 @@
   animation: scan 3s ease-in-out infinite;
 }
 
+/* Subtle honeycomb section dividers */
+.honey-divider {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'><defs><polygon id='hx' points='6,0 12,3.5 12,10.5 6,14 0,10.5 0,3.5' fill='%23facc15' opacity='0.35'/></defs><g><use href='%23hx' x='4' y='4'/><use href='%23hx' x='16' y='4'/><use href='%23hx' x='28' y='4'/><use href='%23hx' x='40' y='4'/><use href='%23hx' x='52' y='4'/><use href='%23hx' x='64' y='4'/><use href='%23hx' x='76' y='4'/><use href='%23hx' x='88' y='4'/><use href='%23hx' x='100' y='4'/></g></svg>");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: .25;
+}
+
 /**
  * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
  */
