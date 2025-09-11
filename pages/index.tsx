@@ -189,38 +189,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* How It Works Section */}
-        <section id="how-it-works" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-yellow-50 to-white">
-          <div className="container px-4 md:px-6 mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">How QRBee Works 🐝</h2>
-              <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Three steps. One perfect QR.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6">
-              <Card className="border-2 border-yellow-200 bg-white shadow-lg">
-                <CardHeader className="text-center">
-                  <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center mx-auto">🔗</div>
-                  <CardTitle className="text-black mt-2">1. Enter</CardTitle>
-                  <CardDescription>Paste your link or text.</CardDescription>
-                </CardHeader>
-              </Card>
-              <Card className="border-2 border-yellow-200 bg-yellow-50 shadow-lg">
-                <CardHeader className="text-center">
-                  <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center mx-auto">🎨</div>
-                  <CardTitle className="text-black mt-2">2. Customize</CardTitle>
-                  <CardDescription>Pick colors and style.</CardDescription>
-                </CardHeader>
-              </Card>
-              <Card className="border-2 border-yellow-200 bg-white shadow-lg">
-                <CardHeader className="text-center">
-                  <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center mx-auto">⬇️</div>
-                  <CardTitle className="text-black mt-2">3. Download</CardTitle>
-                  <CardDescription>High‑res PNG or SVG.</CardDescription>
-                </CardHeader>
-              </Card>
-            </div>
-          </div>
-        </section>
+        
 
         {/* Pricing Section */}
         <section id="pricing" className="w-full py-12 md:py-20 lg:py-28 bg-gradient-to-br from-yellow-100 to-yellow-50">
