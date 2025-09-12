@@ -34,7 +34,7 @@ export default function Home() {
         </header>
 
         {/* Hero Section */}
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-gradient-to-br from-yellow-100 via-yellow-50 to-white relative overflow-hidden">
+        <section className="w-full py-16 md:py-20 lg:py-24 xl:py-28 bg-gradient-to-br from-yellow-100 via-yellow-50 to-white relative overflow-hidden">
           {/* Honeycomb divider top */}
           <div
             className="absolute inset-x-0 -top-6 h-6 opacity-30"
@@ -44,19 +44,21 @@ export default function Home() {
               backgroundPosition: 'top center',
             }}
           />
-          <div className="container px-4 md:px-6 mx-auto">
-            <div className="grid items-center gap-8 md:gap-12 md:grid-cols-2">
-              <div className="flex flex-col items-center md:items-start justify-center space-y-4 text-center md:text-left">
+          <div className="container px-4 md:px-6 mx-auto max-w-7xl">
+            <div className="grid items-center gap-12 md:gap-16 lg:gap-20 md:grid-cols-2">
+              <div className="flex flex-col items-center md:items-start justify-center space-y-8 text-center md:text-left">
                 <div className="mb-2 flex items-center justify-center md:justify-start">
                   <div className="h-16 w-16 md:h-20 md:w-20 rounded-2xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_12px_30px_rgba(250,204,21,0.45)] text-3xl md:text-4xl">🐝</div>
                 </div>
-                <h1 className="text-4xl tracking-tighter sm:text-6xl md:text-7xl lg:text-7xl text-black">
-                  Free QR Codes Forever 🐝
-                </h1>
-                <p className="mx-auto md:mx-0 max-w-[700px] text-gray-600 md:text-xl lg:text-2xl">
-                  Unlimited. No expiry. No fees.
-                </p>
-                <div className="space-x-4">
+                <div className="space-y-4">
+                  <h1 className="text-4xl tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-black leading-[0.9]">
+                    Free QR Codes Forever 🐝
+                  </h1>
+                  <p className="mx-auto md:mx-0 max-w-[600px] text-gray-600 md:text-lg lg:text-xl leading-relaxed">
+                    Unlimited. No expiry. No fees.
+                  </p>
+                </div>
+                <div className="pt-4">
                   <Button 
                     size="lg" 
                     className="bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_6px_18px_rgba(250,204,21,0.35)] hover:shadow-[0_10px_28px_rgba(250,204,21,0.5)] transition-all duration-200 hover:-translate-y-0.5"
@@ -65,9 +67,9 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <div className="flex justify-center items-center">
-                <div className="relative w-72 h-[520px] md:w-80 bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black">
-                  <div className="absolute inset-[10px] rounded-[2rem] bg-white flex items-center justify-center">
+              <div className="flex justify-center items-center px-6 md:px-0">
+                <div className="relative w-72 h-[480px] md:w-80 md:h-[520px] bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black">
+                  <div className="absolute inset-[10px] rounded-[2rem] bg-white flex items-center justify-center p-10">
                     <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center overflow-hidden">
                       <div className="grid grid-cols-8 gap-1">
                         {Array.from({ length: 64 }).map((_, i) => (
