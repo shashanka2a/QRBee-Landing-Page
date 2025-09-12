@@ -100,89 +100,104 @@ export default function Home() {
               </p>
             </div>
             <div className="grid gap-6 lg:grid-cols-3">
-              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors shadow-lg bg-white">
-                <CardHeader className="text-center">
+              <Card className="group border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300 shadow-lg hover:shadow-2xl bg-white hover:bg-yellow-50/50 cursor-pointer transform hover:-translate-y-2">
+                <CardHeader className="text-center relative overflow-hidden">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center">🐝</div>
+                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">🐝</div>
                   </div>
-                  <CardTitle className="text-black">Forever Free</CardTitle>
-                  <CardDescription>
-                    No hidden fees, no expiration dates. Your QR codes work forever.
+                  <CardTitle className="text-black group-hover:text-yellow-700 transition-colors duration-300">Forever Free</CardTitle>
+                  <CardDescription className="group-hover:text-gray-700 transition-colors duration-300">
+                    No hidden fees, no expiration dates.
                   </CardDescription>
+                  {/* Hover illustration */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-100/0 to-yellow-200/0 group-hover:from-yellow-100/20 group-hover:to-yellow-200/30 transition-all duration-500 rounded-t-lg"></div>
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
+                    <div className="text-2xl">💰</div>
+                  </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="group-hover:bg-white/80 transition-colors duration-300">
                   <ul className="space-y-2">
                     <li className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
-                      <span>Unlimited QR codes</span>
+                      <Check className="text-green-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">Unlimited QR codes</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
-                      <span>No expiry dates</span>
+                      <Check className="text-green-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">No expiry dates</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
-                      <span>Commercial use allowed</span>
+                      <Check className="text-green-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">Commercial use allowed</span>
                     </li>
                   </ul>
                 </CardContent>
               </Card>
 
-              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors shadow-lg bg-yellow-50">
-                <CardHeader className="text-center">
+              <Card className="group border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300 shadow-lg hover:shadow-2xl bg-yellow-50 hover:bg-yellow-100/50 cursor-pointer transform hover:-translate-y-2">
+                <CardHeader className="text-center relative overflow-hidden">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center">
-                      <Zap className="text-yellow-600 w-6 h-6" />
+                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <Zap className="text-yellow-600 w-6 h-6 group-hover:text-yellow-700 transition-colors duration-300" />
                     </div>
                   </div>
-                  <CardTitle className="text-black">Lightning Fast</CardTitle>
-                  <CardDescription>
-                    Generate QR codes instantly. No waiting, no delays.
+                  <CardTitle className="text-black group-hover:text-yellow-700 transition-colors duration-300">Lightning Fast</CardTitle>
+                  <CardDescription className="group-hover:text-gray-700 transition-colors duration-300">
+                    Generate QR codes instantly.
                   </CardDescription>
+                  {/* Hover illustration */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-200/0 to-yellow-300/0 group-hover:from-yellow-200/20 group-hover:to-yellow-300/30 transition-all duration-500 rounded-t-lg"></div>
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
+                    <div className="text-2xl animate-pulse">⚡</div>
+                  </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="group-hover:bg-white/80 transition-colors duration-300">
                   <ul className="space-y-2">
                     <li className="flex items-center gap-2">
-                      <Zap className="text-yellow-500 w-4 h-4" />
-                      <span>Instant generation</span>
+                      <Zap className="text-yellow-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">Instant generation</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="text-yellow-500 w-4 h-4" />
-                      <span>High-quality output</span>
+                      <Zap className="text-yellow-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">High-quality output</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="text-yellow-500 w-4 h-4" />
-                      <span>Multiple formats</span>
+                      <Zap className="text-yellow-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">Multiple formats</span>
                     </li>
                   </ul>
                 </CardContent>
               </Card>
 
-              <Card className="border-2 border-yellow-200 hover:border-yellow-400 transition-colors shadow-lg bg-white">
-                <CardHeader className="text-center">
+              <Card className="group border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300 shadow-lg hover:shadow-2xl bg-white hover:bg-blue-50/50 cursor-pointer transform hover:-translate-y-2">
+                <CardHeader className="text-center relative overflow-hidden">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center">
-                      <Shield className="text-yellow-600 w-6 h-6" />
+                    <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <Shield className="text-yellow-600 w-6 h-6 group-hover:text-blue-600 transition-colors duration-300" />
                     </div>
                   </div>
-                  <CardTitle className="text-black">Secure & Private</CardTitle>
-                  <CardDescription>
-                    Your data stays private. No tracking, no data collection.
+                  <CardTitle className="text-black group-hover:text-blue-700 transition-colors duration-300">Secure & Private</CardTitle>
+                  <CardDescription className="group-hover:text-gray-700 transition-colors duration-300">
+                    Your data stays private.
                   </CardDescription>
+                  {/* Hover illustration */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-100/0 to-blue-200/0 group-hover:from-blue-100/20 group-hover:to-blue-200/30 transition-all duration-500 rounded-t-lg"></div>
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
+                    <div className="text-2xl">🔒</div>
+                  </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="group-hover:bg-white/80 transition-colors duration-300">
                   <ul className="space-y-2">
                     <li className="flex items-center gap-2">
-                      <Shield className="text-blue-500 w-4 h-4" />
-                      <span>No data collection</span>
+                      <Shield className="text-blue-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">No data collection</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Shield className="text-blue-500 w-4 h-4" />
-                      <span>Privacy focused</span>
+                      <Shield className="text-blue-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">Privacy focused</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Shield className="text-blue-500 w-4 h-4" />
-                      <span>Secure generation</span>
+                      <Shield className="text-blue-500 w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="group-hover:font-medium transition-all duration-300">Secure generation</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -198,71 +213,164 @@ export default function Home() {
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">
-                Always Free 🐝
+                Simple Pricing 🐝
               </h2>
               <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-lg">
-                No tricks, no trials, no credit cards. QRBee is free forever.
+                Choose the plan that fits your needs. No hidden fees, no surprises.
               </p>
             </div>
-            <div className="max-w-2xl mx-auto">
-              <Card className="border-4 border-yellow-400 shadow-2xl bg-white">
+            <div className="grid gap-8 lg:grid-cols-3 max-w-6xl mx-auto">
+              {/* Individual Plan */}
+              <Card className="border-2 border-yellow-200 shadow-lg bg-white hover:shadow-xl transition-all duration-300">
                 <CardHeader className="text-center pb-4">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-14 w-14 rounded-2xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_10px_26px_rgba(250,204,21,0.45)] text-xl">🐝</div>
+                    <div className="h-12 w-12 rounded-xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.35)] text-lg">🐝</div>
                   </div>
-                  <CardTitle className="text-3xl text-black font-extrabold">Free Forever</CardTitle>
-                  <div className="text-5xl mt-4 text-black">
-                    $0<span className="text-lg text-gray-600">/forever</span>
+                  <CardTitle className="text-2xl text-black font-bold">Individual</CardTitle>
+                  <div className="text-4xl mt-2 text-black">
+                    Free<span className="text-lg text-gray-600">/forever</span>
                   </div>
-                  <CardDescription className="text-lg mt-2">
-                    Everything you need, completely free
+                  <CardDescription className="text-sm mt-2">
+                    Perfect for personal use
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-center gap-2 flex-wrap">
-                    <Badge variant="secondary">No Expiry ✅</Badge>
-                    <Badge variant="secondary">Unlimited ✅</Badge>
-                  </div>
-                  <div className="grid gap-3">
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>Unlimited QR code generation</span>
+                <CardContent className="space-y-3">
+                  <div className="grid gap-2">
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Unlimited QR codes</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>No expiration dates ever</span>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">No expiration dates</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>High-resolution downloads</span>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">High-resolution downloads</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>Commercial use allowed</span>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Multiple formats</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>No watermarks</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>Multiple formats (PNG, SVG, PDF)</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>Instant generation</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Check className="text-green-500 w-5 h-5" />
-                      <span>Privacy focused (no tracking)</span>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">No watermarks</span>
                     </div>
                   </div>
-                  <div className="pt-4">
+                  <div className="pt-2">
                     <Button 
-                      size="lg" 
-                      className="w-full bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_6px_18px_rgba(250,204,21,0.35)] hover:shadow-[0_10px_28px_rgba(250,204,21,0.5)] transition-all duration-200 hover:-translate-y-0.5"
+                      size="sm" 
+                      className="w-full bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black"
                     >
-                      Create Free QR 🐝
+                      Get Started Free
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Startup Plan */}
+              <Card className="border-4 border-yellow-400 shadow-2xl bg-white hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 relative">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <Badge className="bg-yellow-400 text-black border-2 border-black px-4 py-1">Most Popular</Badge>
+                </div>
+                <CardHeader className="text-center pb-4 pt-6">
+                  <div className="mb-4 flex items-center justify-center">
+                    <div className="h-14 w-14 rounded-2xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_10px_26px_rgba(250,204,21,0.45)] text-xl">🚀</div>
+                  </div>
+                  <CardTitle className="text-2xl text-black font-bold">Startup</CardTitle>
+                  <div className="text-4xl mt-2 text-black">
+                    $49<span className="text-lg text-gray-600">/one-time</span>
+                  </div>
+                  <CardDescription className="text-sm mt-2">
+                    Everything for growing businesses
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="grid gap-2">
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Everything in Individual</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Bulk QR generation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Custom branding</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">API access</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Priority support</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Analytics dashboard</span>
+                    </div>
+                  </div>
+                  <div className="pt-2">
+                    <Button 
+                      size="sm" 
+                      className="w-full bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_6px_18px_rgba(250,204,21,0.35)]"
+                    >
+                      Get Started Now
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Enterprise Plan */}
+              <Card className="border-2 border-gray-300 shadow-lg bg-white hover:shadow-xl transition-all duration-300">
+                <CardHeader className="text-center pb-4">
+                  <div className="mb-4 flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-xl border-2 border-black bg-gray-100 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.1)] text-lg">🏢</div>
+                  </div>
+                  <CardTitle className="text-2xl text-black font-bold">Enterprise</CardTitle>
+                  <div className="text-4xl mt-2 text-black">
+                    Custom<span className="text-lg text-gray-600">/contact us</span>
+                  </div>
+                  <CardDescription className="text-sm mt-2">
+                    Tailored for large organizations
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="grid gap-2">
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Everything in Startup</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">White-label solution</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Dedicated support</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">Custom integrations</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">SLA guarantees</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="text-green-500 w-4 h-4" />
+                      <span className="text-sm">On-premise deployment</span>
+                    </div>
+                  </div>
+                  <div className="pt-2">
+                    <Button 
+                      size="sm" 
+                      variant="outline"
+                      className="w-full border-2 border-gray-400 hover:bg-gray-50"
+                    >
+                      Contact Sales
                     </Button>
                   </div>
                 </CardContent>
