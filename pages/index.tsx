@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Head from 'next/head'
 import { Button } from "../src/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../src/components/ui/card"
@@ -7,6 +7,14 @@ import { ImageWithFallback } from "../src/components/figma/ImageWithFallback"
 import { Check, Zap, Shield, Twitter, Github, Mail } from "lucide-react"
 
 export default function Home() {
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
+
+  const handlePlanSelect = (plan: string) => {
+    setSelectedPlan(plan)
+    // Here you would typically redirect to a signup page or open a modal
+    console.log(`Selected plan: ${plan}`)
+  }
+
   return (
     <>
       <Head>
@@ -133,7 +141,7 @@ export default function Home() {
                 </CardContent>
               </Card>
 
-              <Card className="group border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300 shadow-lg hover:shadow-2xl bg-yellow-50 hover:bg-yellow-100/50 cursor-pointer transform hover:-translate-y-2">
+              <Card className="group border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300 shadow-lg hover:shadow-2xl bg-white hover:bg-yellow-50/50 cursor-pointer transform hover:-translate-y-2">
                 <CardHeader className="text-center relative overflow-hidden">
                   <div className="mb-4 flex items-center justify-center">
                     <div className="h-12 w-12 rounded-xl bg-yellow-100 border border-yellow-300 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -219,12 +227,21 @@ export default function Home() {
                 Choose the plan that fits your needs. No hidden fees, no surprises.
               </p>
             </div>
-            <div className="grid gap-8 lg:grid-cols-3 max-w-6xl mx-auto">
+            <div className="grid gap-6 lg:grid-cols-3 max-w-5xl mx-auto">
               {/* Individual Plan */}
-              <Card className="border-2 border-yellow-200 shadow-lg bg-white hover:shadow-xl transition-all duration-300">
-                <CardHeader className="text-center pb-4">
+              <Card 
+                className={`group border-2 shadow-lg bg-white hover:shadow-xl transition-all duration-300 h-full flex flex-col cursor-pointer ${
+                  selectedPlan === 'individual' 
+                    ? 'border-yellow-400 ring-2 ring-yellow-200 bg-yellow-50/30' 
+                    : 'border-yellow-200 hover:border-yellow-300'
+                }`}
+                onClick={() => handlePlanSelect('individual')}
+              >
+                <CardHeader className="text-center pb-4 flex-shrink-0">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-12 w-12 rounded-xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.35)] text-lg">🐝</div>
+                    <div className={`h-12 w-12 rounded-xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.35)] text-lg group-hover:scale-110 transition-transform duration-300 ${
+                      selectedPlan === 'individual' ? 'scale-110' : ''
+                    }`}>🐝</div>
                   </div>
                   <CardTitle className="text-2xl text-black font-bold">Individual</CardTitle>
                   <div className="text-4xl mt-2 text-black">
@@ -234,48 +251,65 @@ export default function Home() {
                     Perfect for personal use
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="grid gap-2">
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                <CardContent className="space-y-4 flex-grow flex flex-col">
+                  <div className="grid gap-3 flex-grow">
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Unlimited QR codes</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">No expiration dates</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">High-resolution downloads</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
-                      <span className="text-sm">Multiple formats</span>
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
+                      <span className="text-sm">Multiple formats (PNG, SVG)</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">No watermarks</span>
                     </div>
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
+                      <span className="text-sm">Instant generation</span>
+                    </div>
                   </div>
-                  <div className="pt-2">
+                  <div className="pt-4 mt-auto">
                     <Button 
-                      size="sm" 
-                      className="w-full bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black"
+                      size="lg" 
+                      className={`w-full border-2 border-black transition-all duration-200 hover:-translate-y-0.5 ${
+                        selectedPlan === 'individual'
+                          ? 'bg-yellow-500 hover:bg-yellow-600 text-black shadow-[0_6px_16px_rgba(250,204,21,0.4)]'
+                          : 'bg-yellow-400 hover:bg-yellow-500 text-black shadow-[0_4px_12px_rgba(250,204,21,0.3)] hover:shadow-[0_6px_16px_rgba(250,204,21,0.4)]'
+                      }`}
                     >
-                      Get Started Free
+                      {selectedPlan === 'individual' ? '✓ Selected' : 'Get Started Free'}
                     </Button>
                   </div>
                 </CardContent>
               </Card>
 
               {/* Startup Plan */}
-              <Card className="border-4 border-yellow-400 shadow-2xl bg-white hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 relative">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge className="bg-yellow-400 text-black border-2 border-black px-4 py-1">Most Popular</Badge>
+              <Card 
+                className={`group border-4 shadow-2xl bg-white hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 relative h-full flex flex-col cursor-pointer ${
+                  selectedPlan === 'startup' 
+                    ? 'border-yellow-500 ring-2 ring-yellow-200 bg-yellow-50/30 scale-105' 
+                    : 'border-yellow-400 bg-white'
+                }`}
+                onClick={() => handlePlanSelect('startup')}
+              >
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
+                  <Badge className="bg-yellow-400 text-black border-2 border-black px-4 py-1 text-xs font-semibold">Most Popular</Badge>
                 </div>
-                <CardHeader className="text-center pb-4 pt-6">
+                <CardHeader className="text-center pb-4 pt-6 flex-shrink-0">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-14 w-14 rounded-2xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_10px_26px_rgba(250,204,21,0.45)] text-xl">🚀</div>
+                    <div className={`h-12 w-12 rounded-xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.35)] text-lg group-hover:scale-110 transition-transform duration-300 ${
+                      selectedPlan === 'startup' ? 'scale-110' : ''
+                    }`}>🚀</div>
                   </div>
                   <CardTitle className="text-2xl text-black font-bold">Startup</CardTitle>
                   <div className="text-4xl mt-2 text-black">
@@ -285,49 +319,62 @@ export default function Home() {
                     Everything for growing businesses
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="grid gap-2">
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                <CardContent className="space-y-4 flex-grow flex flex-col">
+                  <div className="grid gap-3 flex-grow">
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Everything in Individual</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Bulk QR generation</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Custom branding</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">API access</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Priority support</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Analytics dashboard</span>
                     </div>
                   </div>
-                  <div className="pt-2">
+                  <div className="pt-4 mt-auto">
                     <Button 
-                      size="sm" 
-                      className="w-full bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_6px_18px_rgba(250,204,21,0.35)]"
+                      size="lg" 
+                      className={`w-full border-2 border-black transition-all duration-200 hover:-translate-y-0.5 ${
+                        selectedPlan === 'startup'
+                          ? 'bg-yellow-500 hover:bg-yellow-600 text-black shadow-[0_10px_28px_rgba(250,204,21,0.5)]'
+                          : 'bg-yellow-400 hover:bg-yellow-500 text-black shadow-[0_6px_18px_rgba(250,204,21,0.35)] hover:shadow-[0_10px_28px_rgba(250,204,21,0.5)]'
+                      }`}
                     >
-                      Get Started Now
+                      {selectedPlan === 'startup' ? '✓ Selected' : 'Get Started Now'}
                     </Button>
                   </div>
                 </CardContent>
               </Card>
 
               {/* Enterprise Plan */}
-              <Card className="border-2 border-gray-300 shadow-lg bg-white hover:shadow-xl transition-all duration-300">
-                <CardHeader className="text-center pb-4">
+              <Card 
+                className={`group border-2 shadow-lg bg-white hover:shadow-xl transition-all duration-300 h-full flex flex-col cursor-pointer ${
+                  selectedPlan === 'enterprise' 
+                    ? 'border-gray-500 ring-2 ring-gray-200 bg-gray-50/30' 
+                    : 'border-gray-300 hover:border-gray-400'
+                }`}
+                onClick={() => handlePlanSelect('enterprise')}
+              >
+                <CardHeader className="text-center pb-4 flex-shrink-0">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className="h-12 w-12 rounded-xl border-2 border-black bg-gray-100 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.1)] text-lg">🏢</div>
+                    <div className={`h-12 w-12 rounded-xl border-2 border-black bg-gray-100 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.1)] text-lg group-hover:scale-110 transition-transform duration-300 ${
+                      selectedPlan === 'enterprise' ? 'scale-110' : ''
+                    }`}>🏢</div>
                   </div>
                   <CardTitle className="text-2xl text-black font-bold">Enterprise</CardTitle>
                   <div className="text-4xl mt-2 text-black">
@@ -337,40 +384,44 @@ export default function Home() {
                     Tailored for large organizations
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="grid gap-2">
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                <CardContent className="space-y-4 flex-grow flex flex-col">
+                  <div className="grid gap-3 flex-grow">
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Everything in Startup</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">White-label solution</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Dedicated support</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">Custom integrations</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">SLA guarantees</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="text-green-500 w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <Check className="text-green-500 w-4 h-4 flex-shrink-0" />
                       <span className="text-sm">On-premise deployment</span>
                     </div>
                   </div>
-                  <div className="pt-2">
+                  <div className="pt-4 mt-auto">
                     <Button 
-                      size="sm" 
+                      size="lg" 
                       variant="outline"
-                      className="w-full border-2 border-gray-400 hover:bg-gray-50"
+                      className={`w-full border-2 transition-all duration-200 hover:-translate-y-0.5 ${
+                        selectedPlan === 'enterprise'
+                          ? 'border-gray-500 bg-gray-100 text-gray-900 shadow-[0_4px_12px_rgba(0,0,0,0.1)]'
+                          : 'border-gray-400 hover:bg-gray-50 hover:border-gray-500 text-gray-700 hover:text-gray-900'
+                      }`}
                     >
-                      Contact Sales
+                      {selectedPlan === 'enterprise' ? '✓ Selected' : 'Contact Sales'}
                     </Button>
                   </div>
                 </CardContent>
