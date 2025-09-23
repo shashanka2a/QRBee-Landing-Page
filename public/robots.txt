@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://qrbee.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Disallow admin areas (if any)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /out/
+
+# Allow important pages
+Allow: /
+Allow: /#features
+Allow: /#pricing
+Allow: /#faq
+Allow: /login
+Allow: /dashboard
+Allow: /api-docs

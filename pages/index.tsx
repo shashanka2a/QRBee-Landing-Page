@@ -18,10 +18,135 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>QRBee - Free QR Code Generator</title>
-        <meta name="description" content="Generate unlimited QR codes for free. No expiry dates, no hidden fees. Always free, always reliable." />
+        {/* Primary Meta Tags */}
+        <title>QRBee - Free QR Code Generator | Unlimited QR Codes Forever</title>
+        <meta name="title" content="QRBee - Free QR Code Generator | Unlimited QR Codes Forever" />
+        <meta name="description" content="Generate unlimited QR codes for free with QRBee. No expiry dates, no hidden fees, no watermarks. Perfect for individuals, startups, and enterprises. Create QR codes instantly in PNG, SVG formats." />
+        <meta name="keywords" content="QR code generator, free QR codes, QR code maker, unlimited QR codes, QR code creator, no expiry QR codes, business QR codes, QR code API, bulk QR generation, custom QR codes" />
+        <meta name="author" content="QRBee" />
+        <meta name="robots" content="index, follow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href="https://qrbee.com" />
+        
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://qrbee.com" />
+        <meta property="og:title" content="QRBee - Free QR Code Generator | Unlimited QR Codes Forever" />
+        <meta property="og:description" content="Generate unlimited QR codes for free with QRBee. No expiry dates, no hidden fees, no watermarks. Perfect for individuals, startups, and enterprises." />
+        <meta property="og:image" content="https://qrbee.com/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="QRBee" />
+        <meta property="og:locale" content="en_US" />
+        
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://qrbee.com" />
+        <meta property="twitter:title" content="QRBee - Free QR Code Generator | Unlimited QR Codes Forever" />
+        <meta property="twitter:description" content="Generate unlimited QR codes for free with QRBee. No expiry dates, no hidden fees, no watermarks. Perfect for individuals, startups, and enterprises." />
+        <meta property="twitter:image" content="https://qrbee.com/og-image.png" />
+        <meta property="twitter:creator" content="@qrbee" />
+        <meta property="twitter:site" content="@qrbee" />
+        
+        {/* Additional SEO Meta Tags */}
+        <meta name="theme-color" content="#facc15" />
+        <meta name="msapplication-TileColor" content="#facc15" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="QRBee" />
+        
+        {/* Favicon */}
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>" />
+        <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>" />
+        
+        {/* JSON-LD Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "QRBee",
+              "description": "Free QR code generator with unlimited QR codes, no expiry dates, and no hidden fees. Perfect for individuals, startups, and enterprises.",
+              "url": "https://qrbee.com",
+              "logo": "https://qrbee.com/logo.png",
+              "foundingDate": "2025",
+              "sameAs": [
+                "https://twitter.com/qrbee",
+                "https://github.com/qrbee"
+              ],
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "email": "support@qrbee.com"
+              },
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Individual Plan",
+                  "description": "Free QR code generation for personal use",
+                  "price": "0",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Startup Plan",
+                  "description": "One-time payment for business features including bulk generation and API access",
+                  "price": "49",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock"
+                }
+              ],
+              "service": {
+                "@type": "Service",
+                "name": "QR Code Generation",
+                "description": "Generate unlimited QR codes in multiple formats with no expiry dates",
+                "provider": {
+                  "@type": "Organization",
+                  "name": "QRBee"
+                }
+              }
+            })
+          }}
+        />
+        
+        {/* Breadcrumb Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://qrbee.com"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Features",
+                  "item": "https://qrbee.com#features"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Pricing",
+                  "item": "https://qrbee.com#pricing"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": "FAQ",
+                  "item": "https://qrbee.com#faq"
+                }
+              ]
+            })
+          }}
+        />
       </Head>
       
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
