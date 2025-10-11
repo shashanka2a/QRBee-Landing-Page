@@ -419,9 +419,9 @@ export default function Home() {
               <Button 
                 size="sm"
                 className="bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_4px_12px_rgba(250,204,21,0.35)] hover:shadow-[0_6px_16px_rgba(250,204,21,0.5)] transition-all duration-300 hover:-translate-y-0.5"
-                onClick={() => window.location.href = '/dashboard'}
+                onClick={() => window.location.href = '/qr'}
               >
-                Dashboard
+                QR Generator
               </Button>
               {/* Mobile menu button */}
               <button className="md:hidden p-2 rounded-lg hover:bg-yellow-50 transition-colors duration-300">

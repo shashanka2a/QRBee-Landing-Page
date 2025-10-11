@@ -173,15 +173,6 @@ export default function QRGenerator() {
             <div className="flex items-center gap-3">
               <Button 
                 variant="outline" 
-                size="sm"
-                className="border-yellow-400 text-yellow-600 hover:bg-yellow-50 hover:border-yellow-500 transition-all duration-300 hover:-translate-y-0.5"
-                onClick={() => window.location.href = '/dashboard'}
-              >
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Dashboard
-              </Button>
-              <Button 
-                variant="outline" 
                 className="border-gray-400 text-gray-600 hover:bg-gray-50 hover:border-gray-500 transition-all duration-300 hover:-translate-y-0.5"
                 onClick={() => window.location.href = '/'}
               >
@@ -216,7 +207,7 @@ export default function QRGenerator() {
                 }`}
               >
                 <QrCode className="w-4 h-4" />
-                Generate
+                Create QR
               </button>
               <button
                 onClick={() => setActiveTab('analytics')}
@@ -227,7 +218,7 @@ export default function QRGenerator() {
                 }`}
               >
                 <BarChart3 className="w-4 h-4" />
-                Analytics
+                My QR Codes
               </button>
             </div>
           </div>
@@ -236,9 +227,9 @@ export default function QRGenerator() {
           {activeTab === 'generate' && (
             <Tabs defaultValue="generate" className="space-y-6">
               <TabsList className="flex w-full justify-center bg-white rounded-full p-1 shadow-lg border border-yellow-200">
-                <TabsTrigger value="generate" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Generate</TabsTrigger>
+                <TabsTrigger value="generate" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Create</TabsTrigger>
                 <TabsTrigger value="customize" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Customize</TabsTrigger>
-                <TabsTrigger value="settings" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Settings</TabsTrigger>
+                <TabsTrigger value="settings" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Advanced</TabsTrigger>
               </TabsList>
 
             {/* Generate Tab */}
@@ -446,11 +437,11 @@ export default function QRGenerator() {
                       <h3 className="text-lg font-semibold text-gray-900 mb-2">Analytics Dashboard</h3>
                       <p className="text-gray-600 mb-4">View detailed analytics for your QR codes</p>
                       <Button
-                        onClick={() => window.location.href = '/dashboard'}
+                        onClick={() => setActiveTab('analytics')}
                         className="bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black"
                       >
                         <BarChart3 className="w-4 h-4 mr-2" />
-                        Open Analytics Dashboard
+                        View My QR Codes
                       </Button>
                     </div>
                   </CardContent>
