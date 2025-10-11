@@ -186,17 +186,18 @@ export default function Dashboard() {
       </Head>
 
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
-        {/* Header */}
-        <header className="px-4 lg:px-6 h-16 flex items-center border-b border-yellow-200/70 bg-white/50 backdrop-blur supports-[backdrop-filter]:bg-white/40">
+        {/* Sticky Header */}
+        <header className="sticky top-0 z-50 px-4 lg:px-6 h-16 flex items-center border-b border-yellow-200/70 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 shadow-sm transition-all duration-300 hover:shadow-md">
           <div className="container mx-auto flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base">🐝</div>
-              <span className="font-bold text-xl text-black">QRBee Dashboard</span>
+            <div className="flex items-center space-x-2 group cursor-pointer" onClick={() => window.location.href = '/'}>
+              <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_6px_16px_rgba(250,204,21,0.6)]">🐝</div>
+              <span className="font-bold text-xl text-black group-hover:text-yellow-600 transition-colors duration-300">QRBee Dashboard</span>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-3">
               <Button 
                 variant="outline" 
-                className="border-yellow-400 text-yellow-600 hover:bg-yellow-50"
+                size="sm"
+                className="border-yellow-400 text-yellow-600 hover:bg-yellow-50 hover:border-yellow-500 transition-all duration-300 hover:-translate-y-0.5"
                 onClick={() => window.location.href = '/qr'}
               >
                 <QrCode className="w-4 h-4 mr-2" />
@@ -204,7 +205,8 @@ export default function Dashboard() {
               </Button>
               <Button 
                 variant="outline" 
-                className="border-gray-400 text-gray-600 hover:bg-gray-50"
+                size="sm"
+                className="border-gray-400 text-gray-600 hover:bg-gray-50 hover:border-gray-500 transition-all duration-300 hover:-translate-y-0.5"
                 onClick={() => window.location.href = '/'}
               >
                 Home

@@ -150,19 +150,54 @@ export default function Home() {
       </Head>
       
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
-        {/* Header */}
-        <header className="px-4 lg:px-6 h-16 flex items-center border-b border-yellow-200/70 bg-white/50 backdrop-blur supports-[backdrop-filter]:bg-white/40">
+        {/* Sticky Header */}
+        <header className="sticky top-0 z-50 px-4 lg:px-6 h-16 flex items-center border-b border-yellow-200/70 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 shadow-sm transition-all duration-300 hover:shadow-md">
           <div className="container mx-auto flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base">🐝</div>
-              <span className="font-bold text-xl text-black">QRBee</span>
+            <div className="flex items-center space-x-2 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_6px_16px_rgba(250,204,21,0.6)]">🐝</div>
+              <span className="font-bold text-xl text-black group-hover:text-yellow-600 transition-colors duration-300">QRBee</span>
             </div>
-            <nav className="flex gap-4 sm:gap-6">
-              <a className="hover:text-yellow-600 transition-colors" href="#how-it-works">How it Works</a>
-              <a className="hover:text-yellow-600 transition-colors" href="#features">Features</a>
-              <a className="hover:text-yellow-600 transition-colors" href="#pricing">Pricing</a>
-              <a className="hover:text-yellow-600 transition-colors" href="#faq">FAQs</a>
+            <nav className="hidden md:flex gap-6 lg:gap-8">
+              <a className="relative hover:text-yellow-600 transition-colors duration-300 font-medium group" href="#how-it-works">
+                How it Works
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+              <a className="relative hover:text-yellow-600 transition-colors duration-300 font-medium group" href="#features">
+                Features
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+              <a className="relative hover:text-yellow-600 transition-colors duration-300 font-medium group" href="#pricing">
+                Pricing
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
+              <a className="relative hover:text-yellow-600 transition-colors duration-300 font-medium group" href="#faq">
+                FAQs
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 group-hover:w-full transition-all duration-300"></span>
+              </a>
             </nav>
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="outline" 
+                size="sm"
+                className="hidden sm:flex border-yellow-400 text-yellow-600 hover:bg-yellow-50 hover:border-yellow-500 transition-all duration-300 hover:-translate-y-0.5"
+                onClick={() => window.location.href = '/qr'}
+              >
+                Try Generator
+              </Button>
+              <Button 
+                size="sm"
+                className="bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_4px_12px_rgba(250,204,21,0.35)] hover:shadow-[0_6px_16px_rgba(250,204,21,0.5)] transition-all duration-300 hover:-translate-y-0.5"
+                onClick={() => window.location.href = '/dashboard'}
+              >
+                Dashboard
+              </Button>
+              {/* Mobile menu button */}
+              <button className="md:hidden p-2 rounded-lg hover:bg-yellow-50 transition-colors duration-300">
+                <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
           </div>
         </header>
 
