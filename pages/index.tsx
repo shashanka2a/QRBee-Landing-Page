@@ -420,7 +420,7 @@ export default function Home() {
                 </div>
                 <div className="space-y-4">
                   <h1 className="text-4xl tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-black leading-[0.9]">
-                    Free QR Codes Forever 🐝
+                    Free QR Codes Forever
                   </h1>
                   <p className="mx-auto md:mx-0 max-w-[600px] text-gray-600 md:text-lg lg:text-xl leading-relaxed">
                     Unlimited. No expiry. No fees.
