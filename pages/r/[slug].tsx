@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import { Card, CardContent } from "../src/components/ui/card"
+import { Card, CardContent } from "../../src/components/ui/card"
 import { QrCode, Loader2, ExternalLink } from 'lucide-react'
 
 interface QRAnalytics {

@@ -182,7 +182,7 @@ function getClientLanguage(request: NextRequest): string {
 }
 
 // Rate limiting helper
-export class RateLimiter {
+class RateLimiter {
   private static limits = new Map<string, { count: number; resetTime: number }>()
   
   static async checkLimit(
