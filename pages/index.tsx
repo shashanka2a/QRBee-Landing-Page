@@ -296,6 +296,38 @@ export default function Home() {
             transform: scale(0.5);
           }
         }
+        
+        @keyframes qrPixelFade {
+          0% { 
+            opacity: 0;
+            transform: scale(0.8);
+          }
+          50% { 
+            opacity: 0.7;
+            transform: scale(1.1);
+          }
+          100% { 
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        
+        @keyframes qrScanLine {
+          0% { 
+            transform: translateY(-100%);
+            opacity: 0;
+          }
+          10% { 
+            opacity: 1;
+          }
+          90% { 
+            opacity: 1;
+          }
+          100% { 
+            transform: translateY(100%);
+            opacity: 0;
+          }
+        }
       `}</style>
       
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
@@ -421,10 +453,10 @@ export default function Home() {
                 <div className="space-y-4">
                   <h1 className="text-4xl tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-black leading-[0.9]">
                     Free QR Codes Forever
-                  </h1>
+                </h1>
                   <p className="mx-auto md:mx-0 max-w-[600px] text-gray-600 md:text-lg lg:text-xl leading-relaxed">
-                    Unlimited. No expiry. No fees.
-                  </p>
+                  Unlimited. No expiry. No fees.
+                </p>
                 </div>
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <Button 
@@ -444,15 +476,49 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex justify-center items-center px-4 md:px-0">
-                <div className="relative w-72 h-[480px] md:w-80 md:h-[520px] bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black">
+                <div className="relative w-72 h-[480px] md:w-80 md:h-[520px] bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black transform transition-all duration-500 hover:scale-105 hover:shadow-[0_32px_80px_rgba(0,0,0,0.35)]">
                   <div className="absolute inset-[10px] rounded-[2rem] bg-white flex items-center justify-center p-8">
-                    <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center overflow-hidden">
-                      <div className="grid grid-cols-8 gap-1">
-                        {Array.from({ length: 64 }).map((_, i) => (
-                          <div key={i} className={`w-2 h-2 ${Math.random() > 0.5 ? 'bg-black' : 'bg-white'}`} />
-                        ))}
+                    <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center overflow-hidden shadow-lg">
+                      {/* Smooth QR Code Pattern */}
+                      <div className="grid grid-cols-8 gap-1 w-full h-full p-2">
+                        {Array.from({ length: 64 }).map((_, i) => {
+                          const row = Math.floor(i / 8)
+                          const col = i % 8
+                          // Create a stable QR-like pattern
+                          const isCorner = (row < 3 && col < 3) || (row < 3 && col > 4) || (row > 4 && col < 3)
+                          const isData = Math.sin(row * 0.8) * Math.cos(col * 0.8) > 0.2
+                          const shouldShow = isCorner || isData
+                          
+                          return (
+                            <div 
+                              key={i} 
+                              className={`w-full h-full transition-all duration-500 ease-out ${
+                                shouldShow ? 'bg-black' : 'bg-white'
+                              }`}
+                              style={{
+                                animationDelay: `${i * 30}ms`,
+                                animation: 'qrPixelFade 1.2s ease-out forwards'
+                              }}
+                            />
+                          )
+                        })}
                       </div>
-                      <div className="scan-bar absolute left-0 right-0 h-8 bg-yellow-300/40 border-y-2 border-yellow-400/70" />
+                      
+                      {/* Smooth scanning line effect */}
+                      <div className="absolute inset-0 pointer-events-none">
+                        <div 
+                          className="w-full h-0.5 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-70"
+                          style={{
+                            animation: 'qrScanLine 3s ease-in-out infinite',
+                            boxShadow: '0 0 8px rgba(59, 130, 246, 0.4)'
+                          }}
+                        />
+                      </div>
+                      
+                      {/* QR Code corner markers */}
+                      <div className="absolute top-2 left-2 w-6 h-6 border-2 border-black border-r-0 border-b-0 rounded-tl-lg"></div>
+                      <div className="absolute top-2 right-2 w-6 h-6 border-2 border-black border-l-0 border-b-0 rounded-tr-lg"></div>
+                      <div className="absolute bottom-2 left-2 w-6 h-6 border-2 border-black border-r-0 border-t-0 rounded-bl-lg"></div>
                     </div>
                   </div>
                   <div className="absolute top-[6px] left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl" />
