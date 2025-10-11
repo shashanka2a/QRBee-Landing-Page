@@ -6,7 +6,7 @@ import { Input } from "../src/components/ui/input"
 import { Badge } from "../src/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../src/components/ui/tabs"
 import { QRCodeSVG } from 'qrcode.react'
-import { Download, Save, Trash2, ArrowLeft, Copy, Check, BarChart3, Settings, Palette, QrCode } from 'lucide-react'
+import { Download, Save, Trash2, ArrowLeft, Copy, Check, BarChart3, Settings, Palette, QrCode, TrendingUp, Users, Eye, Clock } from 'lucide-react'
 import { v4 as uuidv4 } from 'uuid'
 
 interface SavedQR {
@@ -38,6 +38,7 @@ export default function QRGenerator() {
   const [qrName, setQrName] = useState('')
   const [qrDescription, setQrDescription] = useState('')
   const [customSlug, setCustomSlug] = useState('')
+  const [activeTab, setActiveTab] = useState('generate')
   const [qrSettings, setQrSettings] = useState<QRCodeSettings>({
     size: 256,
     fgColor: '#000000',
@@ -167,7 +168,7 @@ export default function QRGenerator() {
           <div className="container mx-auto flex items-center justify-between">
             <div className="flex items-center space-x-2 group cursor-pointer" onClick={() => window.location.href = '/'}>
               <div className="h-9 w-9 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_4px_12px_rgba(250,204,21,0.45)] text-black text-base group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_6px_16px_rgba(250,204,21,0.6)]">🐝</div>
-              <span className="font-bold text-xl text-black group-hover:text-yellow-600 transition-colors duration-300">QRBee Generator</span>
+              <span className="font-bold text-xl text-black group-hover:text-yellow-600 transition-colors duration-300">QRBee Dashboard</span>
             </div>
             <div className="flex items-center gap-3">
               <Button 
@@ -192,24 +193,53 @@ export default function QRGenerator() {
         </header>
 
         {/* Main Content */}
-        <main className="container mx-auto px-4 py-8 max-w-6xl">
+        <main className="container mx-auto px-4 py-8 max-w-7xl">
           {/* Hero Section */}
           <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold text-black mb-4">
-              QRBee Generator 🐝
+              QRBee Dashboard 🐝
             </h1>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
               Create QR codes with advanced analytics, custom links, and real-time tracking. Just like qr.io!
             </p>
           </div>
 
-          {/* Advanced QR Generator with Tabs */}
-          <Tabs defaultValue="generate" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="generate">Generate</TabsTrigger>
-              <TabsTrigger value="customize">Customize</TabsTrigger>
-              <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            </TabsList>
+          {/* Navigation Pills */}
+          <div className="flex justify-center mb-8">
+            <div className="bg-white rounded-full p-1 shadow-lg border border-yellow-200">
+              <button
+                onClick={() => setActiveTab('generate')}
+                className={`px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 ${
+                  activeTab === 'generate'
+                    ? 'bg-yellow-400 text-black shadow-md'
+                    : 'text-gray-600 hover:text-yellow-600 hover:bg-yellow-50'
+                }`}
+              >
+                <QrCode className="w-4 h-4" />
+                Generate
+              </button>
+              <button
+                onClick={() => setActiveTab('analytics')}
+                className={`px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 ${
+                  activeTab === 'analytics'
+                    ? 'bg-yellow-400 text-black shadow-md'
+                    : 'text-gray-600 hover:text-yellow-600 hover:bg-yellow-50'
+                }`}
+              >
+                <BarChart3 className="w-4 h-4" />
+                Analytics
+              </button>
+            </div>
+          </div>
+
+          {/* Content based on active tab */}
+          {activeTab === 'generate' && (
+            <Tabs defaultValue="generate" className="space-y-6">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="generate">Generate</TabsTrigger>
+                <TabsTrigger value="customize">Customize</TabsTrigger>
+                <TabsTrigger value="settings">Settings</TabsTrigger>
+              </TabsList>
 
             {/* Generate Tab */}
             <TabsContent value="generate">
@@ -428,6 +458,139 @@ export default function QRGenerator() {
               </div>
             </TabsContent>
           </Tabs>
+          )}
+
+          {/* Analytics Dashboard */}
+          {activeTab === 'analytics' && (
+            <div className="space-y-6">
+              {/* Stats Overview */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-yellow-200 shadow-lg bg-white">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600">Total QR Codes</p>
+                        <p className="text-3xl font-bold text-black">{savedQRs.length}</p>
+                      </div>
+                      <QrCode className="h-8 w-8 text-yellow-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-2 border-yellow-200 shadow-lg bg-white">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600">Total Scans</p>
+                        <p className="text-3xl font-bold text-black">
+                          {savedQRs.reduce((sum, qr) => sum + (qr.totalScans || 0), 0)}
+                        </p>
+                      </div>
+                      <Eye className="h-8 w-8 text-blue-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-2 border-yellow-200 shadow-lg bg-white">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600">Unique Scans</p>
+                        <p className="text-3xl font-bold text-black">
+                          {savedQRs.reduce((sum, qr) => sum + (qr.uniqueScans || 0), 0)}
+                        </p>
+                      </div>
+                      <Users className="h-8 w-8 text-green-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-2 border-yellow-200 shadow-lg bg-white">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-gray-600">Active Codes</p>
+                        <p className="text-3xl font-bold text-black">
+                          {savedQRs.filter(qr => qr.isActive).length}
+                        </p>
+                      </div>
+                      <TrendingUp className="h-8 w-8 text-purple-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Recent QR Codes with Analytics */}
+              {savedQRs.length > 0 && (
+                <Card className="border-2 border-yellow-200 shadow-lg bg-white">
+                  <CardHeader>
+                    <CardTitle className="text-2xl text-black flex items-center">
+                      <Clock className="w-6 h-6 mr-2" />
+                      Recent QR Codes
+                    </CardTitle>
+                    <CardDescription>
+                      Your QR codes with analytics and management options
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {savedQRs.slice(0, 5).map((qr) => (
+                        <div key={qr.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="flex items-center space-x-4">
+                            <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                              <QrCode className="w-6 h-6 text-gray-600" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-black">{qr.name || 'Unnamed QR Code'}</h4>
+                              <p className="text-sm text-gray-600">{qr.originalUrl}</p>
+                              <div className="flex items-center space-x-4 mt-1">
+                                <Badge variant="outline" className="text-xs">
+                                  {qr.totalScans || 0} scans
+                                </Badge>
+                                <Badge variant="outline" className="text-xs">
+                                  {qr.uniqueScans || 0} unique
+                                </Badge>
+                                <Badge variant={qr.isActive ? "default" : "secondary"} className="text-xs">
+                                  {qr.isActive ? 'Active' : 'Inactive'}
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                const url = qr.shortUrl || qr.originalUrl
+                                navigator.clipboard.writeText(url)
+                                setCopied(true)
+                                setTimeout(() => setCopied(false), 2000)
+                              }}
+                            >
+                              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                const newQRs = savedQRs.map(q => 
+                                  q.id === qr.id ? { ...q, isActive: !q.isActive } : q
+                                )
+                                setSavedQRs(newQRs)
+                                localStorage.setItem('qrbee-saved-qrs', JSON.stringify(newQRs))
+                              }}
+                            >
+                              {qr.isActive ? 'Deactivate' : 'Activate'}
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          )}
 
           {/* Recent QR Codes Section */}
           {savedQRs.length > 0 && (
