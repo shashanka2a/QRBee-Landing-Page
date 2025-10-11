@@ -476,15 +476,14 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex justify-center items-center px-4 md:px-0">
-                <div className="relative w-72 h-[480px] md:w-80 md:h-[520px] bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black transform transition-all duration-500 hover:scale-105 hover:shadow-[0_32px_80px_rgba(0,0,0,0.35)]">
+                <div className="relative w-72 h-[480px] md:w-80 md:h-[520px] bg-black rounded-[2.5rem] shadow-[0_24px_60px_rgba(0,0,0,0.25)] border-[6px] border-black">
                   <div className="absolute inset-[10px] rounded-[2rem] bg-white flex items-center justify-center p-8">
-                    <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center overflow-hidden shadow-lg">
-                      {/* Smooth QR Code Pattern */}
-                      <div className="grid grid-cols-8 gap-1 w-full h-full p-2">
+                    <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white border-2 border-gray-200 rounded-xl flex items-center justify-center overflow-hidden">
+                      <div className="grid grid-cols-8 gap-1">
                         {Array.from({ length: 64 }).map((_, i) => {
                           const row = Math.floor(i / 8)
                           const col = i % 8
-                          // Create a stable QR-like pattern
+                          // Create a stable QR-like pattern without animation
                           const isCorner = (row < 3 && col < 3) || (row < 3 && col > 4) || (row > 4 && col < 3)
                           const isData = Math.sin(row * 0.8) * Math.cos(col * 0.8) > 0.2
                           const shouldShow = isCorner || isData
@@ -492,33 +491,12 @@ export default function Home() {
                           return (
                             <div 
                               key={i} 
-                              className={`w-full h-full transition-all duration-500 ease-out ${
-                                shouldShow ? 'bg-black' : 'bg-white'
-                              }`}
-                              style={{
-                                animationDelay: `${i * 30}ms`,
-                                animation: 'qrPixelFade 1.2s ease-out forwards'
-                              }}
+                              className={`w-2 h-2 ${shouldShow ? 'bg-black' : 'bg-white'}`}
                             />
                           )
                         })}
                       </div>
-                      
-                      {/* Smooth scanning line effect */}
-                      <div className="absolute inset-0 pointer-events-none">
-                        <div 
-                          className="w-full h-0.5 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-70"
-                          style={{
-                            animation: 'qrScanLine 3s ease-in-out infinite',
-                            boxShadow: '0 0 8px rgba(59, 130, 246, 0.4)'
-                          }}
-                        />
-                      </div>
-                      
-                      {/* QR Code corner markers */}
-                      <div className="absolute top-2 left-2 w-6 h-6 border-2 border-black border-r-0 border-b-0 rounded-tl-lg"></div>
-                      <div className="absolute top-2 right-2 w-6 h-6 border-2 border-black border-l-0 border-b-0 rounded-tr-lg"></div>
-                      <div className="absolute bottom-2 left-2 w-6 h-6 border-2 border-black border-r-0 border-t-0 rounded-bl-lg"></div>
+                      <div className="scan-bar absolute left-0 right-0 h-8 bg-yellow-300/40 border-y-2 border-yellow-400/70" />
                     </div>
                   </div>
                   <div className="absolute top-[6px] left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl" />
