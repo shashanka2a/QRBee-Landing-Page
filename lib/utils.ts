@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { headers } from 'next/headers'
 
 // Get client IP address from request
-export function getClientIP(request: NextRequest): string {
+function getClientIP(request: NextRequest): string {
   // Check for forwarded IP
   const forwarded = request.headers.get('x-forwarded-for')
   if (forwarded) {
@@ -26,22 +26,22 @@ export function getClientIP(request: NextRequest): string {
 }
 
 // Get client user agent from request
-export function getClientUserAgent(request: NextRequest): string {
+function getClientUserAgent(request: NextRequest): string {
   return request.headers.get('user-agent') || 'Unknown'
 }
 
 // Get client country from request (if using Cloudflare or similar)
-export function getClientCountry(request: NextRequest): string | undefined {
+function getClientCountry(request: NextRequest): string | undefined {
   return request.headers.get('cf-ipcountry') || undefined
 }
 
 // Get client city from request (if using Cloudflare or similar)
-export function getClientCity(request: NextRequest): string | undefined {
+function getClientCity(request: NextRequest): string | undefined {
   return request.headers.get('cf-ipcity') || undefined
 }
 
 // Parse user agent to extract device information
-export function parseUserAgent(userAgent: string) {
+function parseUserAgent(userAgent: string) {
   if (!userAgent) {
     return {
       device: 'UNKNOWN',
@@ -94,7 +94,7 @@ export function parseUserAgent(userAgent: string) {
 }
 
 // Validate IP address format
-export function isValidIP(ip: string): boolean {
+function isValidIP(ip: string): boolean {
   const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
   const ipv6Regex = /^(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/
   
@@ -102,7 +102,7 @@ export function isValidIP(ip: string): boolean {
 }
 
 // Sanitize text input
-export function sanitizeText(text: string, maxLength: number = 1000): string {
+function sanitizeText(text: string, maxLength: number = 1000): string {
   return text
     .trim()
     .substring(0, maxLength)
@@ -110,7 +110,7 @@ export function sanitizeText(text: string, maxLength: number = 1000): string {
 }
 
 // Sanitize URL
-export function sanitizeUrl(url: string): string {
+function sanitizeUrl(url: string): string {
   try {
     const parsed = new URL(url)
     return parsed.toString()
@@ -120,7 +120,7 @@ export function sanitizeUrl(url: string): string {
 }
 
 // Generate secure random string
-export function generateRandomString(length: number = 32): string {
+function generateRandomString(length: number = 32): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
   let result = ''
   for (let i = 0; i < length; i++) {
@@ -130,7 +130,7 @@ export function generateRandomString(length: number = 32): string {
 }
 
 // Generate short slug
-export function generateSlug(text: string, length: number = 8): string {
+function generateSlug(text: string, length: number = 8): string {
   return text
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '-')
@@ -140,7 +140,7 @@ export function generateSlug(text: string, length: number = 8): string {
 }
 
 // Check if user agent is a bot
-export function isBotUserAgent(userAgent: string): boolean {
+function isBotUserAgent(userAgent: string): boolean {
   if (!userAgent) return false
   
   const botPatterns = [
@@ -155,7 +155,7 @@ export function isBotUserAgent(userAgent: string): boolean {
 }
 
 // Check if request is from a known bot
-export function isKnownBot(userAgent: string): boolean {
+function isKnownBot(userAgent: string): boolean {
   if (!userAgent) return false
   
   const knownBots = [
@@ -169,7 +169,7 @@ export function isKnownBot(userAgent: string): boolean {
 }
 
 // Get screen size from user agent (if available)
-export function getScreenSize(userAgent: string): string | undefined {
+function getScreenSize(userAgent: string): string | undefined {
   // This is a simplified implementation
   // In a real app, you'd need to parse this from client-side JavaScript
   const screenMatch = userAgent.match(/screen-(\d+x\d+)/i)
@@ -177,7 +177,7 @@ export function getScreenSize(userAgent: string): string | undefined {
 }
 
 // Get language from request headers
-export function getClientLanguage(request: NextRequest): string {
+function getClientLanguage(request: NextRequest): string {
   return request.headers.get('accept-language')?.split(',')[0] || 'en'
 }
 
@@ -237,7 +237,7 @@ export class RateLimiter {
 }
 
 // Security helpers
-export function detectSuspiciousActivity(
+function detectSuspiciousActivity(
   ipAddress: string,
   userAgent: string,
   requestCount: number,
@@ -261,7 +261,7 @@ export function detectSuspiciousActivity(
 }
 
 // Data validation helpers
-export function validateQRCodeData(data: {
+function validateQRCodeData(data: {
   name: string
   originalUrl: string
   customSlug?: string
