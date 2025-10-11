@@ -533,14 +533,14 @@ export default function Home() {
               <Card 
                 className={`group border-2 shadow-lg bg-white hover:shadow-xl transition-all duration-300 h-full flex flex-col cursor-pointer ${
                   selectedPlan === 'enterprise' 
-                    ? 'border-gray-500 ring-2 ring-gray-200 bg-gray-50/30' 
-                    : 'border-gray-300 hover:border-gray-400'
+                    ? 'border-yellow-400 ring-2 ring-yellow-200 bg-yellow-50/30' 
+                    : 'border-yellow-200 hover:border-yellow-300'
                 }`}
                 onClick={() => handlePlanSelect('enterprise')}
               >
                 <CardHeader className="text-center pb-4 flex-shrink-0">
                   <div className="mb-4 flex items-center justify-center">
-                    <div className={`h-12 w-12 rounded-xl border-2 border-black bg-gray-100 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.1)] text-lg group-hover:scale-110 transition-transform duration-300 ${
+                    <div className={`h-12 w-12 rounded-xl border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.35)] text-lg group-hover:scale-110 transition-transform duration-300 ${
                       selectedPlan === 'enterprise' ? 'scale-110' : ''
                     }`}>🏢</div>
                   </div>
@@ -582,11 +582,10 @@ export default function Home() {
                   <div className="pt-4 mt-auto">
                     <Button 
                       size="lg" 
-                      variant="outline"
-                      className={`w-full border-2 transition-all duration-200 hover:-translate-y-0.5 ${
+                      className={`w-full border-2 border-black transition-all duration-200 hover:-translate-y-0.5 ${
                         selectedPlan === 'enterprise'
-                          ? 'border-gray-500 bg-gray-100 text-gray-900 shadow-[0_4px_12px_rgba(0,0,0,0.1)]'
-                          : 'border-gray-400 hover:bg-gray-50 hover:border-gray-500 text-gray-700 hover:text-gray-900'
+                          ? 'bg-yellow-500 hover:bg-yellow-600 text-black shadow-[0_6px_16px_rgba(250,204,21,0.4)]'
+                          : 'bg-yellow-400 hover:bg-yellow-500 text-black shadow-[0_4px_12px_rgba(250,204,21,0.3)] hover:shadow-[0_6px_16px_rgba(250,204,21,0.4)]'
                       }`}
                     >
                       {selectedPlan === 'enterprise' ? '✓ Selected' : 'Contact Sales'}
