@@ -20,8 +20,10 @@ export default function Home() {
     console.log(`Selected plan: ${plan}`)
   }
 
-  // Scroll tracking and bee animation
+  // Scroll tracking and bee animation with physics
   useEffect(() => {
+    let animationFrame: number
+    
     const handleScroll = () => {
       const scrollY = window.scrollY
       const windowHeight = window.innerHeight
@@ -43,17 +45,43 @@ export default function Home() {
       
       setCurrentSection(activeSection)
       
-      // Calculate bee position based on current section
+      // Calculate bee position with physics-based movement
       const targetElement = sectionsRef.current[activeSection]
       if (targetElement) {
         const rect = targetElement.getBoundingClientRect()
-        const centerX = rect.left + rect.width / 2
-        const centerY = rect.top + rect.height / 2
+        const titleElement = targetElement.querySelector('h2')
         
-        setBeePosition({
-          x: centerX - 24, // Offset for bee size
-          y: centerY - 24
-        })
+        if (titleElement) {
+          const titleRect = titleElement.getBoundingClientRect()
+          // Position bee beside the title (to the right)
+          const targetX = titleRect.right + 20
+          const targetY = titleRect.top + (titleRect.height / 2)
+          
+          // Smooth physics-based movement
+          const animateToTarget = () => {
+            setBeePosition(prev => {
+              const dx = targetX - prev.x
+              const dy = targetY - prev.y
+              const distance = Math.sqrt(dx * dx + dy * dy)
+              
+              // If close enough, snap to target
+              if (distance < 2) {
+                return { x: targetX, y: targetY }
+              }
+              
+              // Physics-based easing (like a real fly)
+              const easing = 0.1
+              return {
+                x: prev.x + dx * easing,
+                y: prev.y + dy * easing
+              }
+            })
+            
+            animationFrame = requestAnimationFrame(animateToTarget)
+          }
+          
+          animateToTarget()
+        }
       }
     }
 
@@ -77,6 +105,9 @@ export default function Home() {
     return () => {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', updateSectionRefs)
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame)
+      }
     }
   }, [])
 
@@ -223,26 +254,99 @@ export default function Home() {
         />
       </Head>
       
+      {/* Custom CSS for bee animations */}
+      <style jsx global>{`
+        @keyframes beeFloat {
+          0%, 100% { 
+            transform: translateY(0px) rotate(0deg);
+          }
+          25% { 
+            transform: translateY(-3px) rotate(1deg);
+          }
+          50% { 
+            transform: translateY(-1px) rotate(0deg);
+          }
+          75% { 
+            transform: translateY(-2px) rotate(-1deg);
+          }
+        }
+        
+        @keyframes beeWings {
+          0% { 
+            transform: scale(1.1) rotate(0deg);
+            opacity: 0.3;
+          }
+          100% { 
+            transform: scale(1.2) rotate(2deg);
+            opacity: 0.1;
+          }
+        }
+        
+        @keyframes beeTrail {
+          0% { 
+            opacity: 0.8;
+            transform: scale(1);
+          }
+          50% { 
+            opacity: 0.4;
+            transform: scale(0.8);
+          }
+          100% { 
+            opacity: 0;
+            transform: scale(0.5);
+          }
+        }
+      `}</style>
+      
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
-        {/* Flying Bee */}
+        {/* Flying Bee with Movie-like Physics */}
         <div
           ref={beeRef}
-          className={`fixed z-50 transition-all duration-1000 ease-out ${
+          className={`fixed z-50 transition-all duration-300 ease-out ${
             isBeeVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
           }`}
           style={{
             left: `${beePosition.x}px`,
             top: `${beePosition.y}px`,
             transform: 'translate(-50%, -50%)',
+            willChange: 'transform, opacity',
           }}
         >
           <div className="relative">
-            <div className="h-12 w-12 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.45)] text-2xl animate-bounce">
+            {/* Main bee with realistic physics */}
+            <div 
+              className="h-12 w-12 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.45)] text-2xl"
+              style={{
+                animation: 'beeFloat 2s ease-in-out infinite',
+                transform: 'rotate(0deg)',
+                transition: 'transform 0.3s ease-out'
+              }}
+            >
               🐝
             </div>
-            {/* Bee trail effect */}
-            <div className="absolute -top-2 -right-2 w-4 h-4 bg-yellow-200 rounded-full opacity-60 animate-ping"></div>
-            <div className="absolute -bottom-2 -left-2 w-3 h-3 bg-yellow-100 rounded-full opacity-40 animate-pulse"></div>
+            
+            {/* Wing animation for realistic flight */}
+            <div 
+              className="absolute inset-0 rounded-full border-2 border-yellow-200 opacity-30"
+              style={{
+                animation: 'beeWings 0.1s ease-in-out infinite alternate',
+                transform: 'scale(1.1)'
+              }}
+            ></div>
+            
+            {/* Flight trail particles with custom animation */}
+            <div 
+              className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-200 rounded-full"
+              style={{ animation: 'beeTrail 1.5s ease-out infinite' }}
+            ></div>
+            <div 
+              className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-yellow-100 rounded-full"
+              style={{ animation: 'beeTrail 2s ease-out infinite 0.3s' }}
+            ></div>
+            <div 
+              className="absolute top-1 -left-2 w-1 h-1 bg-yellow-300 rounded-full"
+              style={{ animation: 'beeTrail 1.8s ease-out infinite 0.6s' }}
+            ></div>
           </div>
         </div>
 
