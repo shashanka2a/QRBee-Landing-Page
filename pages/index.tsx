@@ -191,12 +191,20 @@ export default function Home() {
                     Unlimited. No expiry. No fees.
                   </p>
                 </div>
-                <div className="pt-4">
+                <div className="pt-4 flex flex-col sm:flex-row gap-4">
                   <Button 
                     size="lg" 
                     className="bg-yellow-400 hover:bg-yellow-500 text-black border-2 border-black shadow-[0_6px_18px_rgba(250,204,21,0.35)] hover:shadow-[0_10px_28px_rgba(250,204,21,0.5)] transition-all duration-200 hover:-translate-y-0.5"
                   >
                     Create Free QR
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline"
+                    className="border-2 border-yellow-400 text-yellow-600 hover:bg-yellow-50 hover:border-yellow-500 transition-all duration-200 hover:-translate-y-0.5"
+                    onClick={() => window.location.href = '/qr'}
+                  >
+                    Try QR Generator →
                   </Button>
                 </div>
               </div>
