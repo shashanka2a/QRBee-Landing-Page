@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Head from 'next/head'
 import { Button } from "../src/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../src/components/ui/card"
@@ -8,12 +8,86 @@ import { Check, Zap, Shield, Twitter, Github, Mail } from "lucide-react"
 
 export default function Home() {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
+  const [beePosition, setBeePosition] = useState({ x: 0, y: 0 })
+  const [currentSection, setCurrentSection] = useState('hero')
+  const [isBeeVisible, setIsBeeVisible] = useState(true)
+  const beeRef = useRef<HTMLDivElement>(null)
+  const sectionsRef = useRef<{ [key: string]: HTMLElement | null }>({})
 
   const handlePlanSelect = (plan: string) => {
     setSelectedPlan(plan)
     // Here you would typically redirect to a signup page or open a modal
     console.log(`Selected plan: ${plan}`)
   }
+
+  // Scroll tracking and bee animation
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY
+      const windowHeight = window.innerHeight
+      
+      // Determine current section based on scroll position
+      const sections = ['hero', 'features', 'pricing', 'faq']
+      let activeSection = 'hero'
+      
+      for (const section of sections) {
+        const element = sectionsRef.current[section]
+        if (element) {
+          const rect = element.getBoundingClientRect()
+          if (rect.top <= windowHeight / 2 && rect.bottom >= windowHeight / 2) {
+            activeSection = section
+            break
+          }
+        }
+      }
+      
+      setCurrentSection(activeSection)
+      
+      // Calculate bee position based on current section
+      const targetElement = sectionsRef.current[activeSection]
+      if (targetElement) {
+        const rect = targetElement.getBoundingClientRect()
+        const centerX = rect.left + rect.width / 2
+        const centerY = rect.top + rect.height / 2
+        
+        setBeePosition({
+          x: centerX - 24, // Offset for bee size
+          y: centerY - 24
+        })
+      }
+    }
+
+    // Set up section references
+    const updateSectionRefs = () => {
+      sectionsRef.current = {
+        hero: document.getElementById('hero'),
+        features: document.getElementById('features'),
+        pricing: document.getElementById('pricing'),
+        faq: document.getElementById('faq')
+      }
+    }
+
+    updateSectionRefs()
+    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('resize', updateSectionRefs)
+    
+    // Initial call
+    handleScroll()
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', updateSectionRefs)
+    }
+  }, [])
+
+  // Bee visibility animation
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsBeeVisible(true)
+    }, 500)
+    
+    return () => clearTimeout(timer)
+  }, [currentSection])
 
   return (
     <>
@@ -150,6 +224,28 @@ export default function Home() {
       </Head>
       
       <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
+        {/* Flying Bee */}
+        <div
+          ref={beeRef}
+          className={`fixed z-50 transition-all duration-1000 ease-out ${
+            isBeeVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
+          }`}
+          style={{
+            left: `${beePosition.x}px`,
+            top: `${beePosition.y}px`,
+            transform: 'translate(-50%, -50%)',
+          }}
+        >
+          <div className="relative">
+            <div className="h-12 w-12 rounded-full border-2 border-black bg-yellow-300 flex items-center justify-center shadow-[0_8px_20px_rgba(250,204,21,0.45)] text-2xl animate-bounce">
+              🐝
+            </div>
+            {/* Bee trail effect */}
+            <div className="absolute -top-2 -right-2 w-4 h-4 bg-yellow-200 rounded-full opacity-60 animate-ping"></div>
+            <div className="absolute -bottom-2 -left-2 w-3 h-3 bg-yellow-100 rounded-full opacity-40 animate-pulse"></div>
+          </div>
+        </div>
+
         {/* Sticky Header */}
         <header className="sticky top-0 z-50 px-4 lg:px-6 h-16 flex items-center border-b border-yellow-200/70 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60 shadow-sm transition-all duration-300 hover:shadow-md">
           <div className="container mx-auto flex items-center justify-between">
@@ -202,7 +298,7 @@ export default function Home() {
         </header>
 
         {/* Hero Section */}
-        <section className="w-full py-12 md:py-16 lg:py-20 xl:py-24 bg-gradient-to-br from-yellow-100 via-yellow-50 to-white relative overflow-hidden">
+        <section id="hero" className="w-full py-12 md:py-16 lg:py-20 xl:py-24 bg-gradient-to-br from-yellow-100 via-yellow-50 to-white relative overflow-hidden">
           {/* Honeycomb divider top */}
           <div
             className="absolute inset-x-0 -top-6 h-6 opacity-30"
@@ -265,11 +361,11 @@ export default function Home() {
         
 
         {/* Features Section (Why Choose) */}
-        <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-white to-yellow-50/60">
+        <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-white to-yellow-50/60 transform transition-all duration-1000 ease-out">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">
-                Why Choose QRBee? 🐝
+                Why Choose QRBee?
               </h2>
               <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
                 The sweetest QR code generator with no strings attached
@@ -385,11 +481,11 @@ export default function Home() {
         
 
         {/* Pricing Section */}
-        <section id="pricing" className="w-full py-12 md:py-20 lg:py-28 bg-gradient-to-br from-yellow-100 to-yellow-50">
+        <section id="pricing" className="w-full py-12 md:py-20 lg:py-28 bg-gradient-to-br from-yellow-100 to-yellow-50 transform transition-all duration-1000 ease-out">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">
-                Simple Pricing 🐝
+                Simple Pricing
               </h2>
               <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-lg">
                 Choose the plan that fits your needs. No hidden fees, no surprises.
@@ -598,10 +694,10 @@ export default function Home() {
         </section>
 
         {/* FAQ Section (last) */}
-        <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-white">
+        <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-white transform transition-all duration-1000 ease-out">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">Common Questions 🐝</h2>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl text-black">Common Questions</h2>
               <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Everything you need to know about QRBee.</p>
             </div>
             <div className="max-w-3xl mx-auto">
