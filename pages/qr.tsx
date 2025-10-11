@@ -206,7 +206,7 @@ export default function QRGenerator() {
 
           {/* Navigation Pills */}
           <div className="flex justify-center mb-8">
-            <div className="bg-white rounded-full p-1 shadow-lg border border-yellow-200">
+            <div className="bg-white rounded-full p-1 shadow-lg border border-yellow-200 flex">
               <button
                 onClick={() => setActiveTab('generate')}
                 className={`px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 ${
@@ -235,10 +235,10 @@ export default function QRGenerator() {
           {/* Content based on active tab */}
           {activeTab === 'generate' && (
             <Tabs defaultValue="generate" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="generate">Generate</TabsTrigger>
-                <TabsTrigger value="customize">Customize</TabsTrigger>
-                <TabsTrigger value="settings">Settings</TabsTrigger>
+              <TabsList className="flex w-full justify-center bg-white rounded-full p-1 shadow-lg border border-yellow-200">
+                <TabsTrigger value="generate" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Generate</TabsTrigger>
+                <TabsTrigger value="customize" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Customize</TabsTrigger>
+                <TabsTrigger value="settings" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Settings</TabsTrigger>
               </TabsList>
 
             {/* Generate Tab */}

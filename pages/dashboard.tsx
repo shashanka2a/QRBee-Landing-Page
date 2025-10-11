@@ -276,10 +276,10 @@ export default function Dashboard() {
 
           {/* Main Dashboard */}
           <Tabs defaultValue="create" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="create">Create QR</TabsTrigger>
-              <TabsTrigger value="manage">Manage</TabsTrigger>
-              <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsList className="flex w-full justify-center bg-white rounded-full p-1 shadow-lg border border-yellow-200">
+              <TabsTrigger value="create" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Create QR</TabsTrigger>
+              <TabsTrigger value="manage" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Manage</TabsTrigger>
+              <TabsTrigger value="analytics" className="px-6 py-3 rounded-full font-medium transition-all duration-300 flex items-center gap-2 data-[state=active]:bg-yellow-400 data-[state=active]:text-black data-[state=active]:shadow-md">Analytics</TabsTrigger>
             </TabsList>
 
             {/* Create QR Tab */}
