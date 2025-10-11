@@ -252,9 +252,6 @@ export default function QRGenerator() {
                           onChange={(e) => setCustomSlug(e.target.value)}
                           className="mt-1"
                         />
-                        <p className="text-xs text-gray-500 mt-1">
-                          Leave empty for auto-generation
-                        </p>
                       </div>
                       <div>
                         <label className="text-sm font-medium text-gray-700">Description (optional)</label>
